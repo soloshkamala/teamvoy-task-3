@@ -1,0 +1,11 @@
+# Ігноруємо всі файли .env
+.env
+**/.env
+
+# Ігноруємо всі папки node_modules
+node_modules/
+**/node_modules/
+
+# Ігноруємо логи
+logs/
+*.jsonl

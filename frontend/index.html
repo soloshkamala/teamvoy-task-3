@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthFlow CRM Assistant</title>
+    <!-- Підключаємо сучасний шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <h2>HealthFlow Medical Agent</h2>
+            </div>
+        </header>
+
+        <div id="chat-box" class="chat-box">
+            <div class="message agent-message">
+                Вітаю! Я ваш CRM-асистент. Чим можу допомогти з записами лікарів, пацієнтів чи прийомів?
+            </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+            <input type="text" id="user-input" placeholder="Введіть ваші вказівки..." autocomplete="off" required>
+            <button type="submit" id="send-btn">
+                <span>Надіслати</span>
+            </button>
+        </form>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

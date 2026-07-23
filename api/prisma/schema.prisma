@@ -1,0 +1,64 @@
+// 1. Налаштування підключення до бази даних
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 2. Налаштування генератора клієнта Prisma для Node.js
+generator client {
+  provider = "prisma-client-js"
+}
+
+// 3. Таблиця користувачів для авторизації (User / Auth)
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+}
+
+// 4. Сутність №1: Лікар (Doctor)
+model Doctor {
+  id            String    @id @default(uuid())
+  fullName      String
+  specialty     String
+  licenseNumber String    @unique
+  patients      Patient[]
+  createdAt     DateTime  @default(now())
+}
+
+// 5. Сутність №2: Пацієнт (Patient) — Зв'язок 1:N з Лікарем
+model Patient {
+  id           String        @id @default(uuid())
+  doctorId     String
+  doctor       Doctor        @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  fullName     String
+  dob          String
+  phone        String
+  appointments Appointment[]
+  createdAt    DateTime      @default(now())
+}
+
+// 6. Сутність №3: Прийом / Візит (Appointment) — Зв'язок 1:N з Пацієнтом
+model Appointment {
+  id            String         @id @default(uuid())
+  patientId     String
+  patient       Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  scheduledAt   DateTime
+  reason        String
+  status        String         @default("SCHEDULED")
+  prescriptions Prescription[]
+  createdAt     DateTime       @default(now())
+}
+
+// 7. Сутність №4: Рецепт / Призначення (Prescription) — Зв'язок 1:N з Прийомом
+model Prescription {
+  id            String      @id @default(uuid())
+  appointmentId String
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  medication    String
+  dosage        String
+  notes         String?
+  createdAt     DateTime    @default(now())
+}
